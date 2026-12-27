@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel dos Regimentos</title>
+<style>
+body{margin:0;background:#0d0d0d;color:#eee;font:16px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1,h2,h3{color:#c9a44c}
+button,input,select,textarea{font:inherit;color:#eee;background:#1a1a1a;border:1px solid #c9a44c;border-radius:4px;padding:8px;margin:3px;max-width:100%}
+button{cursor:pointer}
+.linha{background:#1a1a1a;border-bottom:1px solid #333;padding:8px}
+small{display:block;color:#aaa}
+textarea{box-sizing:border-box;width:100%;min-height:80px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>⭐ Painel dos Regimentos</h1>
+<form id="login"><input id="email" type="email" placeholder="E-mail" autocomplete="username" required><input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required><button>Entrar</button></form>
+<p id="msg" role="status"></p>
+<div id="painel" hidden>
+<div id="regs" hidden></div>
+<div id="abas" hidden></div>
+<div id="lixo" hidden></div>
+<div id="principal">
+<div id="setores"></div><h2 id="tm"></h2>
+<form id="novo"><input id="nick" placeholder="Nick" required><input id="dc" placeholder="Discord"><select id="pat"></select><button>Adicionar</button></form>
+<div id="membros"></div>
+<h2>Avisos do setor</h2><textarea id="aviso"></textarea>
+</div>
+<p id="imp" hidden><button type="button" id="carregar">Carregar listas iniciais</button></p>
+<button id="sair">Sair</button>
+</div></main>
+<script>
+const KEY="AIzaSyCw5Ookq1higcpter8XeSNxxHmMlufsCv0",DB="https://eb-laguna-default-rtdb.firebaseio.com/painel";
+const INICIAL={"centro":{"a":"","m":[{"pt":"MAJ-GEN","n":"Oh Takachi","dc":"@srtakashi0","st":"Ativo","p":false},{"pt":"MAJ-GEN","n":"Sr Zeusx","dc":"@srjl7","st":"Ativo","p":false},{"pt":"MAJ-GEN","n":"Sr Takudo","dc":"@dogmal_bk","st":"Ativo","p":false},{"pt":"1º CEL-AUX","n":"Welber Shelby","dc":"@welberator","st":"Ativo","p":false},{"pt":"MAJ","n":"Rafael Langdon","dc":"@dennis_rps00","st":"Ativo","p":false},{"pt":"MAJ","n":"Chizin Ch","dc":"@davihh.","st":"Ativo","p":false},{"pt":"MAJ","n":"Homer Simpson","dc":"@izaw0311_97343","st":"Ativo","p":false},{"pt":"CAP","n":"Mortal Souto","dc":"@JUNIORSILVA","st":"Ativo","p":false},{"pt":"CAP","n":"Semsangue Dracula","dc":"","st":"Ativo","p":false},{"pt":"CAP","n":"Atthena Langdon","dc":"@dra_atthena","st":"Ativo","p":false},{"pt":"CAP","n":"Nullus Nullus","dc":"@nullus0784_80484","st":"Ativo","p":false},{"pt":"TEN","n":"Kalin Kassandra","dc":"","st":"Ativo","p":false},{"pt":"TEN","n":"Bárbara Langdon","dc":"@dra_barbaraa","st":"Ativo","p":false},{"pt":"SGT-MOR","n":"Maki Zeniin","dc":"@_makizeniin","st":"Ativo","p":false},{"pt":"SOD","n":"Dr Vaqueiro","dc":"@srvaqueiro","st":"Ativo","p":false},{"pt":"SOD","n":"Anny NS","dc":"@annycostta.","st":"Ativo","p":false},{"pt":"REC","n":"Lizzie Asher","dc":"@itskarinaasher","st":"Ativo","p":false},{"pt":"REC","n":"Pato Donaid","dc":"@kauan_hell_01799","st":"Ativo","p":false},{"pt":"REC","n":"Mano Maicon","dc":"","st":"Ativo","p":false},{"pt":"REC","n":"Faizan Harmony","dc":"@yancarlos05648","st":"Ativo","p":false}]},"aero":{"a":"","m":[{"pt":"MAJ-GEN","n":"Anaya Frost","dc":"@anaya_ls","st":"Ativo","p":false},{"pt":"MAJ-GEN","n":"Kaio Ghelardi","dc":"@Kaiox7c","st":"Ativo","p":false},{"pt":"MAJ-GEN","n":"RJ Cerol","dc":"@oliveiraa1201","st":"Ativo","p":false},{"pt":"1º CEL-AUX","n":"SRR Alan","dc":"@a.pastick","st":"Ativo","p":false},{"pt":"MAJ","n":"Veneno Puro","dc":"@arthurcarvalho_01","st":"Ativo","p":false},{"pt":"MAJ","n":"Bruno Rolf","dc":"@bruno_liberato","st":"Ativo","p":false},{"pt":"MAJ","n":"Sonic Rolf","dc":"@sr_hollywood.","st":"Ativo","p":false},{"pt":"CAP","n":"Menorxx RP","dc":"@dnzin_fxp_","st":"Ativo","p":false},{"pt":"TEN","n":"Frej Davivida","dc":"@davizera38.","st":"Ativo","p":false},{"pt":"TEN","n":"MT França","dc":"@mtfranca00","st":"Ativo","p":false},{"pt":"TEN","n":"Samarone Andrade","dc":"@samandrade6276","st":"Ativo","p":false},{"pt":"TEN","n":"Brian Gearld","dc":"@jumentoxd_88598","st":"Ativo","p":false},{"pt":"TEN","n":"Diggaz Road","dc":"@diggaz676","st":"Ativo","p":false},{"pt":"TEN","n":"Arthur Estrela","dc":"@arthur06_22","st":"Ativo","p":false},{"pt":"SGT-MOR","n":"Batman Steve","dc":"@265001102061","st":"Ativo","p":false},{"pt":"SGT-MOR","n":"Vieirinha Zzzzz","dc":"@vieirinh1","st":"Ativo","p":false},{"pt":"SGT-MOR","n":"Morgan Amaia","dc":"@fcvghgghh_40635","st":"Ativo","p":false},{"pt":"SOD","n":"SRR Matarindoo","dc":"@srrmatarindo","st":"Ativo","p":false},{"pt":"SOD","n":"Leonardo Aguiar","dc":"@leonardoaguiarfurtado","st":"Ativo","p":false},{"pt":"REC","n":"NW West","dc":"@elerson1892","st":"Ativo","p":false},{"pt":"REC","n":"Luvas Souza","dc":"@lucasspader__29366","st":"Ativo","p":false},{"pt":"REC","n":"Miranda TZ","dc":"@suedmattos","st":"Ativo","p":false},{"pt":"REC","n":"Reizin RLK","dc":"reizinrlk0327","st":"Ativo","p":false},{"pt":"REC","n":"Dra Barbie","dc":"@barbie010830","st":"Ativo","p":false},{"pt":"REC","n":"Sr Uzumaki","dc":"@tetetemilys2","st":"Ativo","p":false}]},"norte":{"a":"","m":[{"pt":"MAJ-GEN","n":"Adon Salvatore","dc":"ADON_SALVATORE","st":"Ativo","p":false},{"pt":"MAJ-GEN","n":"Thay Surtada","dc":"@thayssaalcantara5310","st":"Ativo","p":false},{"pt":"MAJ-GEN","n":"Souza West","dc":"@souza_west","st":"Ativo","p":false},{"pt":"1º CEL-AUX","n":"Comboy Maverick","dc":"@srsmolker","st":"Ativo","p":false},{"pt":"2º CEL-AUX","n":"Allef Esquecer","dc":"@allef_esquce","st":"Ativo","p":false},{"pt":"MAJ","n":"Gabriel Gama","dc":"","st":"Ativo","p":false},{"pt":"MAJ","n":"Ashdon Semeon","dc":"@981782551326","st":"Ativo","p":false},{"pt":"MAJ","n":"Sr Decoryrefugio","dc":"@dudurc01","st":"Ativo","p":false},{"pt":"CAP","n":"Sr Brenoo","dc":"@DRBRENO","st":"Ativo","p":false},{"pt":"CAP","n":"Washingt Luiz","dc":"","st":"Ativo","p":false},{"pt":"TEN","n":"Pretinho RLK","dc":"@eliasafe0010_49601","st":"Ativo","p":false},{"pt":"TEN","n":"Ruan Jglimpo","dc":"@455393056","st":"Ativo","p":false},{"pt":"TEN","n":"Maria Alegria","dc":"@mariaangel0","st":"Ativo","p":false},{"pt":"TEN","n":"Guts Berserk","dc":"guts.berserk_","st":"Ativo","p":false},{"pt":"TEN","n":"Slog Leno","dc":"@oliveiras","st":"Ativo","p":false},{"pt":"TEN","n":"Cortney Galpin","dc":"@srblek","st":"Ativo","p":false},{"pt":"MAJ","n":"Luuh Mandrake","dc":"@luuh0220","st":"Ativo","p":false},{"pt":"SGT-MOR","n":"Alemaog Cardososilva","dc":"@alemaozinho0576","st":"Ativo","p":false},{"pt":"SGT-MOR","n":"Dra Askew","dc":"","st":"Ativo","p":false},{"pt":"1º SGT","n":"Talita Evelyn","dc":"@metanol061_71954","st":"Ativo","p":false},{"pt":"1º SGT","n":"Srta Capone","dc":"@alencar06583","st":"Ativo","p":false},{"pt":"1º SGT","n":"Jeomar Silva","dc":"@JEOMAR_278","st":"Ativo","p":false},{"pt":"SGT","n":"Santos Matador","dc":"@lansanto99","st":"Ativo","p":false},{"pt":"SOD","n":"Cacheada Sagaz","dc":"@cacheada00","st":"Ativo","p":false},{"pt":"SOD","n":"Ana Diastein","dc":"@anadias021","st":"Ativo","p":false},{"pt":"SOD","n":"Egito Diastein","dc":"@akfaraoegito","st":"Ativo","p":false},{"pt":"REC","n":"India Sagaz","dc":"@srta_india007","st":"Ativo","p":false},{"pt":"REC","n":"Desjuan Haydar","dc":"@tharso0667","st":"Ativo","p":false},{"pt":"REC","n":"Eduardoocook","dc":"@exuberant_axolotl_42070","st":"Ativo","p":false},{"pt":"REC","n":"Benimaru Nikaido","dc":"@jehkjbld_81857","st":"Ativo","p":false},{"pt":"REC","n":"Dra Arkel","dc":"@acarrasco9667","st":"Ativo","p":false},{"pt":"REC","n":"Bruna Scorpion","dc":"@brunascorpion","st":"Ativo","p":false},{"pt":"REC","n":"Dr Matematico","dc":"","st":"Ativo","p":false},{"pt":"REC","n":"Lori Roni","dc":"@alexandreferreiramacedo_53722","st":"Ativo","p":false}]}};
+const R1={
+papa:`M1,Sr Tinhoso,@weriksilva25;M2,Kauan Castellano,@kauan.gama;M3,Nyx Castellano,@sra.nee_09062;C1,Brucce Wayne,@waynebrucce;C2,Juscelino Coesp,@juscelinoferreira0397_82561;C3,Rapha Aloca,@raphalanziotti;J,Zayan Wilfrid,@florio0108;P,Senhor Malandroo,@g.silva0144;P,Gabiru Cifrao,@adrianoimperador9525;P,Davisouza Qria,@davisouzasilva_;P,Sem Doh,@andraeholton;T,Jadon Darcy,@hsbsysbsisn;T,Arcanjo Prime,;T,Ceifador Pressaoll,@uemerson0203;T,Carioca ZK,@caveirabtt;T,Bolado PL,@edu01385;T,Lipy Brandao,@lype0368;G,Kaleo Harlin,;G,Vovo Torrado,@torradocnlh;G,KRZP Lima,@euro_sombrio8901;F,Bot Bot,@botmidas_48386;F,Samira Bellini,@gabih5657;S,Mariano Coesp,@vini22_2_13637;S,Salomao JC,@jottasannts;D,Ibrahim Osman,@Chorislove_;D,Sr Dylan,@mntzxit;D,Cristal Goldberg,@cristalquinngoldberg;R,Serventede Pedreiro,@serventedepedreiro0163;R,Claudio Ojeda,@claudio0992_05916;R,Jhow Wesley,@thales062014;R,MK Bagual,;R,Furequinha Rustico,@iriiszzw;R,Diego Brewsterov,@menos50c._00613;R,Ipisuage Apiu,;R,Felipe Venturi,@fenixp36;R,Off Kings,@of.kingss;R,Joaquim WWYM,;R,Nabrisa MVP,@byvitoriaa_;R,Sr Guituga,@xguimodsx_56233;R,Elisa Sanchez,@willian033.;R,Heisenberg Brandao,@viniciusjr100_28510`,
+terra:`M1,Faby Dagny,@faby254;M2,King Gomes,@oryan7628;C1,Joao Alveez,@luiz20435;C2,RD Robert,@conson0203;C3,Princess Gomes,ACMDS_71808;J,Richard Esmolo,@pedro047966;J,Arthur Sartori,@arthur15012012_a;P,Pesadelo Jacare,@vn07623;P,Welington Bleyd,@welington00061;T,Gusttavo Limaaa,@carlos.henque;T,RLK Surfista,;T,Marcelo Delas,@marcelo0274;T,GU Caotico,@jeancubano;T,Joaquim Rodrigues/Caverinha,;T,BN Condevelhas,@BNFPS.22;T,Akami Tuga,@AKAMIP;T,Yacuza Ganlley,@PYTTCRAKZ_49098;G,Xampamalfalado Piquizin,;G,Bucky Barness,@SRBUCKYBARNESS;G,Penelope Vigarista,;G,Tyrone Brunov,@GUARABETSVIP3698;G,Menor BR/Caverinha,;G,Todynho Bottomley,@EURICOMARTINSPEREIRA.;F,Felipe Ssantoss,@felip;F,Silvazz Beckmak,@silvazz_ _00;F,Afonsooo Jrrrr,@Afonso_jr._47928;F,India Sagaz,;S,Sr Mikaell,;S,Noah West,@joaovictor250687519;S,DFZIN PCC,@DFZIN9401;S,Dr Nevetx,@DRERETNEVES_52114;S,Dominic Vercetti,;S,Cloud Drevine,;S,Sr Siilva,;S,Adriano Hiroaki,@ADRIANO060319;D,Tatuada Linda,;D,Bellatrix Mansory,@GABISS_007;D,Pabllo Escobar,@PABLLOESCOBAAR_44100;D,Valter Bald,@valter_bald;R,RB Terror,@RB_SAGAZZZ_74548;R,Drake Deleon,@LUIZHENRIQUE04642;R,Ari Fischel,@RAMMONTZ;R,Prime,@PRIME_COURGE TTE_52183;R,Paulo Brant,@PAULOBRANT`,
+sul:`M1,Don Milliard,don_milliard.;M2,Dona Milliard,dona_milliard;M3,Dan Narlkdan,dandanay;C1,Viny Maluko,vinychagas015;C2,Nay Dodan,nay_scott;C3,Ravena Colt,@ravena.crowley;J,Yudy Familia,@yudya8335;J,Bembolado Lester,@morramed_21762;J,Baiano Maluco,baiano_99._83017;P,Carioca Caito,@cariocacaito_47613;T,Menina Veneno,rubi_scott;T,Rocha Terror,@joanrocha0563;T,Fillip Marcial,@rafaelzin05606;T,Tiago Scott,@pedrohenrique000171;T,Igor Macedo,@igor_macedoo;T,Souza Colt,@Souza.r7;T,Zinho Zinho,@zinhoz0087_53090;G,Duduzim Ceifador,@duduzim7._16211;F,Dra Psikaa,@ps1ka;F,Arben Rana,caramba0002;F,Duduzim Ceifador,@duduzim7._16211;F,Naldinho Repasse,@naldinho_repasse;F,Hannah Squishy,;S,Romeo Anzini,sabeely;R,Walison Vinícius,walisonvinicius.;R,Matrix Pro Max,matrix_promax7;R,Pablo Vital,pablokthiago;R,AAH Malfalada,gringa1.;R,The Orter,kls_09_12955;R,Cabelinho Posturado,cabelinhoopuro;R,Sanji Surtado,th_ramos10;R,Adonnys Smith,adonnyssmith;R,Bruxo Ceifador,ninjaasassino;R,Fitzgerald Falyn,bgms26;R,Wojcik Kazalest,wojcik.kazalest;R,Marcos Lindo,;R,Scott West,`};
+const COD={M1:'1º MAJ-GEN',M2:'2º MAJ-GEN',M3:'3º MAJ-GEN',C1:'1º CEL-AUX',C2:'2º CEL-AUX',C3:'3º CEL-AUX',J:'MAJ',P:'CAP',T:'TEN',G:'SGT-MOR',F:'1º SGT',S:'SGT',D:'SOD',R:'REC'};
+for(const k in R1)INICIAL[k]={a:'',m:R1[k].split(';').map(l=>{const[c,n,dc]=l.split(',');return{pt:COD[c],n,dc,st:'Ativo',p:false}})};
+const N={centro:'Artilharia - Centro',aero:'Aero Leste',norte:'Cavalaria - Norte',papa:'Papa',terra:'Terra',sul:'Sul'};
+const P=['1º MAJ-GEN','2º MAJ-GEN','3º MAJ-GEN','1º CEL-AUX','2º CEL-AUX','3º CEL-AUX','MAJ','CAP','TEN','SGT-MOR','1º SGT','SGT','SOD','REC'];
+const ST=['Ativo','Ausente','Férias','Licença','Inativo','Em análise','Advertido','Suspenso','Afastado'];
+const $=i=>document.getElementById(i),cmd=x=>/GEN/.test(x.pt);
+const REG={'1º Regimento':['papa','terra','sul'],'2º Regimento':['centro','aero','norte']};
+const regDe=k=>Object.keys(REG).find(r=>REG[r].includes(k));
+const PRAZO=48*3600*1000;
+let aba='membros',token,papel,at,D={},tag={};
+const msg=t=>$('msg').textContent=t;
+function el(t,txt,fn){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;return e}
+function sel(rot,ops,val,fn){const s=el('select');s.setAttribute('aria-label',rot);ops.forEach(o=>s.add(new Option(o)));s.value=val;s.onchange=()=>fn(s.value);return s}
+const url=c=>c+'.json?auth='+encodeURIComponent(token);
+async function ler(k){const r=await fetch(url(DB+'/'+k),{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});if(!r.ok)throw 0;tag[k]=r.headers.get('ETag');const d=await r.json()||{};let g=0;(d.m||[]).forEach(x=>{if(x.pt==='MAJ-GEN'&&g<3)x.pt=++g+'º MAJ-GEN'});D[k]={a:d.a||'',f:d.f||'',m:d.m||[],x:(d.x||[]).filter(e=>Date.now()-e.t<PRAZO)}}
+async function salvar(k){
+  msg('Salvando...');
+  try{
+    const r=await fetch(url(DB+'/'+k),{method:'PUT',headers:{'if-match':tag[k]},body:JSON.stringify(D[k])});
+    if(r.status===412){await ler(k);draw();msg('Outra pessoa alterou este setor. Atualizei a lista; faça a mudança de novo.');return false}
+    if(!r.ok)throw 0;
+    await ler(k);draw();msg('Salvo.');return true
+  }catch(e){msg('Não salvou. Saia e entre de novo, ou confira sua permissão.');return false}
+}
+function draw(){
+  const total=papel==='total',d=D[at],reg=regDe(at);
+  $('regs').hidden=!total;
+  $('regs').replaceChildren(...Object.keys(REG).map(r=>el('button',(r===reg?'● ':'')+r,()=>{at=REG[r][0];draw()})));
+  $('setores').replaceChildren(...Object.keys(D).filter(k=>regDe(k)===reg).map(k=>el('button',(k===at?'● ':'')+N[k]+' ('+D[k].m.filter(x=>!x.p).length+')',()=>{at=k;draw()})));
+  $('tm').textContent=N[at];
+  const linha=x=>{
+    const div=el('div');div.className='linha';
+    div.append(el('strong','['+x.pt+'] '+x.n),el('small',(x.dc||'Sem Discord')+' · '+x.st));
+    if(!total&&x.pt==='1º MAJ-GEN')return div;
+    
+    if(x.p)div.append(el('button','Aprovar',()=>{x.p=false;salvar(at)}));
+    else div.append(sel('Situação',ST,x.st,v=>{x.st=v;salvar(at)}));
+    if(total||!cmd(x))div.append(sel('Patente',total?P:P.filter(o=>!/GEN/.test(o)),x.pt,v=>{x.pt=v;salvar(at)}));
+    if(total){
+      div.append(sel('Setor',Object.values(N),N[at],async v=>{const de=at,para=Object.keys(N).find(k=>N[k]===v);D[para].m.push(x);if(await salvar(para)){D[de].m.splice(D[de].m.indexOf(x),1);salvar(de)}}));
+    }
+    const nome=el('input');nome.value=x.n;nome.maxLength=60;nome.setAttribute('aria-label','Nome');nome.hidden=true;
+    let editando=false;const ed=el('button','Editar nome',()=>{if(!editando){editando=true;nome.hidden=false;desiste.hidden=false;ed.textContent='Salvar nome';return}const v=nome.value.trim();if(!v){msg('O nome não pode ficar vazio.');return}x.n=v;salvar(at)});
+    const desiste=el('button','Cancelar edição',()=>{editando=false;nome.value=x.n;nome.hidden=true;desiste.hidden=true;ed.textContent='Editar nome'});desiste.hidden=true;
+    div.append(nome,ed,desiste);
+    if(!total&&cmd(x))return div;
+    let ok=false;const mot=el('input');mot.placeholder='Motivo (opcional)';mot.maxLength=200;mot.hidden=true;const b=el('button','Excluir',()=>{if(!ok){ok=true;mot.hidden=false;nao.hidden=false;b.textContent='Confirmar exclusão';return}d.m.splice(d.m.indexOf(x),1);d.x.push({...x,t:Date.now(),mo:mot.value.trim()});salvar(at)});
+    const nao=el('button','Cancelar exclusão',()=>{ok=false;mot.value='';mot.hidden=true;nao.hidden=true;b.textContent='Excluir'});nao.hidden=true;
+    div.append(mot,b,nao);return div};
+  const bloco=(t,l)=>[el('h3',t+' ('+l.length+')'),...[...l].sort((a,b)=>P.indexOf(a.pt)-P.indexOf(b.pt)).map(linha)];
+  $('membros').replaceChildren(...bloco('Comando',d.m.filter(x=>!x.p&&cmd(x))),...bloco('Efetivo',d.m.filter(x=>!x.p&&!cmd(x))),...bloco('Pendentes',d.m.filter(x=>x.p)));
+  const atual=$('pat').value;
+  $('pat').replaceChildren(...P.filter(o=>total||!/GEN/.test(o)).concat('Recruta pendente').map(o=>new Option(o)));
+  $('pat').value=atual||'REC';
+  $('aviso').value=d.a;
+  $('imp').hidden=!total||aba!=='membros';
+  $('abas').hidden=!total;
+  $('abas').replaceChildren(...[['membros','Membros'],['lixo','Excluídos (48h)']].map(([v,t])=>el('button',(aba===v?'● ':'')+t,()=>{aba=v;draw()})));
+  $('principal').hidden=aba!=='membros';$('lixo').hidden=aba!=='lixo';
+  const itens=Object.keys(D).filter(k=>regDe(k)===reg).flatMap(k=>D[k].x.filter(e=>Date.now()-e.t<PRAZO).map(e=>({k,e}))).sort((a,b)=>b.e.t-a.e.t);
+  $('lixo').replaceChildren(...(itens.length?itens.map(({k,e})=>{
+    const div=el('div');div.className='linha';
+    div.append(el('strong','['+e.pt+'] '+e.n),el('small',N[k]+' · '+(e.dc||'Sem Discord')+' · excluído em '+new Date(e.t).toLocaleString('pt-BR')+' · restam '+Math.ceil((PRAZO-(Date.now()-e.t))/3600000)+'h'),el('small','Motivo: '+(e.mo||'não informado')),
+    el('button','Restaurar',()=>{const {t,mo,...m}=e;D[k].x.splice(D[k].x.indexOf(e),1);D[k].m.push(m);salvar(k)}));
+    return div}):[el('p','Ninguém foi excluído nas últimas 48 horas.')]));
+}
+$('login').onsubmit=async e=>{
+  e.preventDefault();msg('Entrando...');
+  try{
+    const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('senha').value,returnSecureToken:true})});
+    if(!r.ok){msg('E-mail ou senha incorretos.');return}
+    const u=await r.json();token=u.idToken;$('senha').value='';
+    papel=await(await fetch(url(DB+'_acesso/'+u.localId))).json();
+    if(papel!=='total'&&!N[papel]){msg('Conta sem acesso ao painel. Seu UID: '+u.localId);return}
+    D={};for(const k of papel==='total'?Object.keys(N):[papel])await ler(k);
+    at=D.centro?'centro':Object.keys(D)[0];$('login').hidden=true;$('painel').hidden=false;draw();msg('');
+  }catch(err){msg('Não foi possível carregar. Confira as regras do Firebase.')}
+};
+$('novo').onsubmit=e=>{e.preventDefault();const p=$('pat').value,pend=p==='Recruta pendente';D[at].m.push({n:$('nick').value.trim(),dc:$('dc').value.trim(),pt:pend?'REC':p,st:'Ativo',p:pend});$('nick').value=$('dc').value='';salvar(at)};
+$('aviso').onchange=()=>{D[at].a=$('aviso').value;salvar(at)};
+$('carregar').onclick=async()=>{
+  const vazios=Object.keys(D).filter(k=>!D[k].m.length);
+  if(!vazios.length){msg('Os setores já têm membros. Nada foi alterado.');return}
+  for(const k of vazios){D[k]={...structuredClone(INICIAL[k]),x:D[k].x,f:D[k].f};let g=0;D[k].m.forEach(x=>{if(x.pt==='MAJ-GEN')x.pt=++g+'º MAJ-GEN'});if(!await salvar(k))return}
+  msg('Listas carregadas.');
+};
+$('sair').onclick=()=>location.reload();
+</script></body></html>
