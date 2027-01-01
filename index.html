@@ -2,52 +2,52 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Painel dos Regimentos</title>
-<style>
-body{margin:0;background:#0d0d0d;color:#eee;font:16px/1.45 system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:16px}
-h1,h2,h3{color:#c9a44c}
-button,input,select,textarea{font:inherit;color:#eee;background:#1a1a1a;border:1px solid #c9a44c;border-radius:4px;padding:8px;margin:3px;max-width:100%}
-button{cursor:pointer}
-.linha{background:#1a1a1a;border-bottom:1px solid #333;padding:8px}
-small{display:block;color:#aaa}
-textarea{box-sizing:border-box;width:100%;min-height:80px}
-[hidden]{display:none!important}
-table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #333;padding:6px;text-align:center}td:first-child,th:first-child{text-align:left}
-#geral{--card:#151517;--card2:#1c1c1f;--bd:#2b2b2f;--mut:#9a9aa2}
-#geral h3{margin:22px 0 8px}
-#g-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.gcard{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer}
-.gcard:hover{border-color:#c9a44c}
-.gcard h3{margin:0 0 2px;font-size:17px}
-.gcard small{font-size:13px}
-.gnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 2px}
-.gnums div{background:var(--card2);border-radius:8px;padding:8px 4px;text-align:center}
-.gnums b{display:block;font-size:22px;color:#eee}.gnums span{font-size:11px;color:var(--mut)}
-.gnums .av b{color:#f0b429}
-.gaviso{border-left:4px solid #c9a44c;background:var(--card2);padding:8px 10px;border-radius:0 8px 8px 0;margin:8px 0 0;font-size:14px}
-#geral .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 10px}
-#geral th{color:var(--mut);font-size:12px;white-space:nowrap}
-#geral .wrap button{margin:0}
-@media(max-width:520px){#g-cards{grid-template-columns:1fr}}
-#abas button{border-radius:0}
-#quem{display:block;color:#aaa;font-size:13px;margin-bottom:6px}
-#geral-menu{position:relative;margin:0 0 4px}
-#seta{margin:0;padding:2px 12px;font-size:15px;line-height:1.4}
-#seta-lista{position:absolute;left:0;top:100%;z-index:5;margin-top:4px;background:#1a1a1a;border:1px solid #c9a44c;border-radius:6px;padding:4px;min-width:170px;box-shadow:0 6px 18px #000a}
-#seta-lista button{display:block;width:100%;margin:2px 0;text-align:left}
-.bl{margin:8px 0}.bt{height:12px;background:#2b2b2f;border-radius:6px}.bt i{display:block;height:100%;background:#c9a44c;border-radius:6px}
-#regs,#abas,#setores{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0 0 10px;padding:4px;background:#151517;border:1px solid #2b2b2f;border-radius:10px}
-#regs button,#abas button,#setores button{margin:0;min-width:0;border:0;border-radius:7px;background:transparent;color:#bbb;padding:10px 4px}
-#regs button.on,#abas button.on,#setores button.on{background:#c9a44c;color:#161000;font-weight:700}
-#setores button{font-size:14px;line-height:1.25}
+< title > Painel dos Regimentos </ title >
+< estilo >
+corpo { margem : 0 ; fundo : # 0d0d0d; cor : #eee; fonte : 16px / 1.45  system-ui , sans-serif }
+principal { largura máxima : 760 px ; margem : automática ; preenchimento : 16 px }
+h1 , h2 , h3 { cor :#c9a44c }
+botão , entrada , seleção , área de texto { fonte : herdar ; cor : #eee; fundo : # 1a1a1a; borda : 1px sólida # c9a44c; raio da borda : 4px ;  preenchimento : 8px ; margem : 3px ; largura máxima : 100 % }
+botão { cursor : ponteiro }
+.linha { background :#1a1a1a; border-bottom : 1 px solid # 333; padding : 8 px } 
+pequeno { exibição : bloco ; cor : #aaa }
+textarea { box-sizing : border-box ; width : 100 % ; min -height : 80px }
+[ oculto ] { exibir : nenhum !importante }
+tabela { border-collapse : collapse ; width : 100 % } th , td { border -bottom : 1px solid #333; padding : 6px ; text-align : center } td : first-child , th  : first-child { text -align : left }
+#geral { --card :#151517; --cartão2 :#1c1c1f; --bd :#2b2b2f; --mut :#9a9aa2 }
+#geral  h3 { margem : 22 px  0  8 px }
+# g - cards { display : grid ; grid-template-columns : repeat ( 2 , minmax ( 0 , 1fr ) ) ; gap : 12px }
+.gcard { background : var ( -- card ) ; border : 1px solid var ( -- bd ) ; border - radius : 12px ; padding : 14px ; cursor : pointer }  
+.gcard : hover { border-color : #c9a44c }
+.gcard h3 { margin : 0 0 2px ; font - size : 17px }​   
+.gcard pequeno  { tamanho da fonte : 13 px }
+.gnums { display : grid ; grid - template - columns : repeat ( 3 , 1fr ) ; gap : 8px ; margin : 10px 0 2px }​  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#setores botão{font-size:14px;line-height:1.25}
 .gnums button{display:block;width:100%;margin:0;border:0;background:var(--card2);border-radius:8px;padding:8px 2px}.gnums button b{display:block;font-size:22px}.gnums button.av b{color:#f0b429}
 #g-tot .gnums{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}#g-at button{display:block;width:100%;margin:4px 0;text-align:left}
 #login{max-width:340px;margin:0 auto;padding:26px 20px;background:linear-gradient(#1a1a1d,#131314);border:1px solid #2b2b2f;border-top:4px solid #c9a44c;border-radius:16px;box-shadow:0 14px 36px #000a;text-align:center}
 #login .marca{font-size:52px;line-height:1}#login h2{margin:10px 0 2px;font-size:19px}#login p{margin:0 0 18px;color:#999;font-size:14px}
-#login input,#login button{box-sizing:border-box;width:100%;margin:6px 0;padding:13px;border-radius:10px}
+#entrada de login,#botão de login{box-sizing:border-box;width:100%;margin:6px 0;padding:13px;border-radius:10px}
 #login input{background:#0d0d0d;border:1px solid #38383d}#login input:focus{border-color:#c9a44c;outline:none}
-#login button{margin-top:12px;background:#c9a44c;color:#161000;font-weight:700;border:0}
+Botão #login{margin-top:12px;background:#c9a44c;color:#161000;font-weight:700;border:0}
 body:has(#login:not([hidden])) h1{text-align:center;margin:9vh 0 22px;font-size:24px}
 body:has(#login:not([hidden])) #msg{text-align:center}
 #resumo .wrap button{border:0;background:none;padding:6px 0;color:#eee;font-weight:600;text-align:left}
@@ -57,37 +57,37 @@ body:has(#login:not([hidden])) #msg{text-align:center}
 .at{padding:12px 0;border-bottom:1px solid var(--bd)}.at:last-child{border-bottom:0}.at strong{font-size:14px;word-break:break-all}.at>small{color:#c9a44c}
 .at .gnums{margin:8px 0 0}.at .gnums b{font-size:14px}
 #login .cs{position:relative}#login .cs input{padding-right:52px}
-#login .cs button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;margin:0;padding:8px 0;background:none;color:#eee;font-size:20px}
+#login .cs botão{posição:absoluta;direita:4px;topo:50%;transform:translateY(-50%);largura:44px;margem:0;padding:8px 0;fundo:nenhum;cor:#eee;tamanho da fonte:20px}
 #login #esqueci{background:none;color:#c9a44c;font-weight:400;text-decoration:underline;margin:4px 0 0;padding:10px}
 /* acabamento */
 body{background:#0e0f11;font:15px/1.5 system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 h1{font-size:22px;letter-spacing:.2px;padding-bottom:12px;border-bottom:1px solid #2b2b2f}
 h2{font-size:19px;margin:22px 0 10px}h3{font-size:13px;letter-spacing:.8px;text-transform:uppercase;margin:22px 0 10px}
-button,input,select,textarea{border-color:#3a3a40;border-radius:9px;min-height:40px;margin:3px 2px;padding:8px 12px;font-size:14px}
-button:hover{border-color:#c9a44c}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #c9a44c;outline-offset:1px}
+botão, input, select, textarea{border-color:#3a3a40;border-radius:9px;min-height:40px;margin:3px 2px;padding:8px 12px;font-size:14px}
+botão:hover{border-color:#c9a44c}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #c9a44c;outline-offset:1px}
 #novo{display:grid;grid-template-columns:1fr 1fr;gap:8px}#novo>*{margin:0;width:100%;box-sizing:border-box;min-width:0}
 #membros .linha,#lixo .linha,#g-nomes .linha{border:1px solid #2b2b2f;border-radius:12px;padding:12px;margin:0 0 8px;background:#17181b}
-.linha strong{font-size:15px}.linha small{margin-bottom:6px;font-size:13px}#g-nomes .linha small{margin:0}
+.linha forte{tamanho da fonte:15px}.linha pequena{margem-bottom:6px;tamanho da fonte:13px}#g-nomes .linha pequena{margem:0}
 #aviso{border-radius:12px;padding:12px}
 .selo{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#111}
 .s0{background:#ef6b61}.s1{background:#f0b429}.s2{background:#6fb1f0}.s3{background:#62c98a}
 #g-sit .painel-g>div{padding:10px 0;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:center}#g-sit .painel-g>div:last-child{border:0}#g-sit .selo{min-width:76px;text-align:center}
-</style></head><body><main>
-<div id="geral-menu" hidden><button id="seta" type="button" aria-haspopup="true" aria-expanded="false" title="Menu">▸</button><div id="seta-lista" hidden><button id="ir-geral" type="button">Visão geral</button><button id="ir-membros" type="button">Membros</button></div></div>
-<h1>⭐ Painel dos Regimentos</h1>
-<form id="login"><div class="marca" aria-hidden="true">🎖️</div><h2>Exército Brasileiro de Laguna</h2><p>Acesso restrito ao comando</p><input id="email" type="email" placeholder="E-mail" autocomplete="username" required><div class="cs"><input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required><button type="button" id="olho" aria-label="Mostrar senha" aria-pressed="false">👁️</button></div><button>Entrar</button><button type="button" id="esqueci">Esqueci minha senha</button></form>
-<p id="msg" role="status"></p>
-<div id="painel" hidden>
-<small id="quem"></small>
-<div id="regs" hidden></div>
-<div id="abas" hidden></div>
-<div id="lixo" hidden></div>
-<div id="principal">
-<div id="setores"></div><h2 id="tm"></h2>
-<form id="novo"><input id="nick" placeholder="Nick" required><input id="dc" placeholder="Discord"><select id="pat"></select><button>Adicionar</button></form>
-<div id="membros"></div>
-<h2>Avisos do setor</h2><textarea id="aviso"></textarea>
-</div>
+</style></head><body><main>head><body><main>
+<div id="geral-menu" hidden><button id="seta" type="button" aria-haspopup="true" aria-expanded="false" title="Menu">▸</button><div id="seta-lista" hidden><button id="ir-geral" type="button">Visão geral</button><button id="ir-membros" type="button">Membros</button></div></div>div id="geral-menu" hidden><button id="seta" type="button" aria-haspopup="true" aria-expanded="false" title="Menu">▸</button><div id="seta-lista" hidden><button id="ir-geral" type="button">Visão geral</button><button id="ir-membros" type="button">Membros</button></div></div>
+<h1>⭐ Painel dos Regimentos</h1>h1>⭐ Painel dos Regimentos</h1>
+<form id="login"><div class="marca" aria-hidden="true">🎖️</div><h2>Exército Brasileiro de Laguna</h2><p>Acesso restrito ao comando</p><input id="email" type="email" placeholder="E-mail" autocomplete="username" obrigatório><div class="cs"><input id="senha" type="password" placeholder="Senha" autocomplete="current-password" obrigatório><button type="button" id="olho" aria-label="Mostrar senha" aria-pressed="false">👁️</button></div><button>Entrar</button><button type="button" id="esqueci">Esqueci minha senha</butt on></form>form id="login"><div class="marca" aria-hidden="true">🎖️</div><h2>Exército Brasileiro de Laguna</h2><p>Acesso restrito ao comando</p><input id="email" type="email" placeholder="E-mail" autocomplete="username" required><div class="cs"><input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required><button type="button" id="olho" aria-label="Mostrar senha" aria-pressed="false">👁️</button></div><button>Entrar</button><button type="button" id="esqueci">Esqueci minha senhabutton></form>
+<p id="msg" role="status"></p>p id="msg" role="status"></p>
+<div id="painel" hidden>div id="painel" hidden>
+<small id="quem"></small>small id="quem"></small>
+<div id="regs" hidden></div>div id="regs" hidden></div>
+<div id="abas" hidden></div>div id="abas" hidden></div>
+<div id="lixo" hidden></div>div id="lixo" hidden></div>
+<div id="principal">div id="principal">
+<div id="setores"></div><h2 id="tm"></h2>div id="setores"></div><h2 id="tm"></h2>
+<form id="novo"><input id="nick" placeholder="Nick" required><input id="dc" placeholder="Discord"><select id="pat"></select><button>Adicionar</button></form>form id="novo"><input id="nick" placeholder="Nick" required><input id="dc" placeholder="Discord"><select id="pat"></select><button>Adicionar</button></form>
+<div id="membros"></div>div id="membros"></div>
+<h2>Avisos do setor</h2><textarea id="aviso"></textarea> h2 > Avisos do setor </ h2 > < textarea  id = "aviso" > </ textarea >
+</div>​​
 <div id="geral" hidden><div id="g-tot"></div><div id="g-sit"></div><div id="g-at"></div><p><button type="button" id="copiar">Copiar resumo</button></p><div id="g-nomes"></div><div id="g-cards"></div><div id="resumo"></div><div id="graf"></div><div id="ativ"></div></div>
 <button id="sair">Sair</button>
 </div></main>
